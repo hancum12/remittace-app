@@ -2,7 +2,7 @@
    - 같은 출처(GitHub Pages)의 화면·아이콘만 캐시합니다.
    - 사진 OCR API(api.hancum.com 등 다른 출처)는 절대 가로채지 않습니다.
    - 새 버전은 CACHE 이름을 올려 배포하면 자동 교체됩니다. */
-const CACHE = 'remittance-v5';
+const CACHE = 'remittance-v6';
 const ASSETS = [
   './',
   './index.html',
