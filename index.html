@@ -123,29 +123,33 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8
 .vctrl button{color:#cfe0ff;background:#22314a;border-radius:9px;padding:9px 13px;font-size:14px;font-weight:700}
 .vctrl span{color:#9db4d6;font-size:13px;min-width:44px;text-align:center}
 
-/* ---------- list cards ---------- */
-.item{background:var(--card);border-radius:var(--radius);padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(16,32,60,.07);
-  border-left:4px solid transparent}
+/* ---------- list cards (컴팩트: 한 화면에 3~5건 확인용) ---------- */
+.item{background:var(--card);border-radius:12px;padding:9px 11px;margin-bottom:6px;box-shadow:0 1px 2px rgba(16,32,60,.06);
+  border-left:3px solid transparent}
 .item.warn{border-left-color:var(--orange)}
 .item.bad{border-left-color:var(--red)}
 .item.flash{animation:flash 1.4s ease-out}
 @keyframes flash{0%{background:#fff8dc}100%{background:#fff}}
-.item .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.item .seq{width:24px;height:24px;border-radius:8px;background:#eef2f8;color:#5a6a85;font-size:12px;font-weight:800;
+.item .top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.item .seq{width:20px;height:20px;border-radius:6px;background:#eef2f8;color:#5a6a85;font-size:11px;font-weight:800;
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.item .nm{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
-.item .amt{margin-left:auto;font-size:16.5px;font-weight:800;color:#12305f;letter-spacing:-.3px}
-.item .kv{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:9px;font-size:13.5px}
-.item .kv .k{color:var(--sub);font-size:11.5px;font-weight:700;display:block;margin-bottom:1px}
-.item .kv .v{font-weight:600;word-break:break-all}
+.item .nm{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.item .amt{margin-left:auto;font-size:15px;font-weight:800;color:#12305f;letter-spacing:-.3px;line-height:1.2}
+.item .top .badge{padding:2px 6px;font-size:10.5px}
+.item .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;margin-top:0;font-size:12px;line-height:1.3}
+.item .kv .k{color:var(--sub);font-size:10px;font-weight:700;display:block;margin-bottom:0;letter-spacing:-.2px;line-height:1.2}
+.item .kv .v{font-weight:600;word-break:break-all;line-height:1.3}
 .item .kv .v.empty{color:#c2cad8;font-weight:500}
 .item .kv .full{grid-column:1 / -1}
-.item .acts{display:flex;gap:6px;margin-top:11px;border-top:1px solid #f0f3f8;padding-top:9px}
-.item .acts .btn{flex:1;padding:10px;font-size:13.5px}
-.item .acts .btn.mini{flex:0 0 auto;padding:9px 11px}
-.confirmbar{display:flex;gap:6px;align-items:center;background:var(--red-soft);border-radius:11px;padding:9px 11px;margin-top:9px}
-.confirmbar span{font-size:13px;font-weight:700;color:#a52c31;flex:1}
-.confirmbar .btn{padding:8px 12px;font-size:13px}
+.item .chips{margin-top:4px;gap:4px}
+.item .chips .badge{padding:2px 7px;font-size:10.5px}
+.item .chips .chip{padding:3px 8px;font-size:11px;border-radius:999px}
+.item .acts{display:flex;gap:5px;margin-top:6px;border-top:1px solid #f0f3f8;padding-top:5px}
+.item .acts .btn{flex:1;padding:5px 9px;font-size:12px;border-radius:9px}
+.item .acts .btn.mini{flex:0 0 auto;padding:5px 9px}
+.confirmbar{display:flex;gap:6px;align-items:center;background:var(--red-soft);border-radius:10px;padding:6px 9px;margin-top:6px}
+.confirmbar span{font-size:12px;font-weight:700;color:#a52c31;flex:1}
+.confirmbar .btn{padding:5px 10px;font-size:12px}
 .empty-state{text-align:center;padding:34px 16px;color:var(--sub)}
 .empty-state .em{font-size:40px;margin-bottom:8px}
 .empty-state p{font-size:14px;margin-bottom:14px;line-height:1.5}
@@ -2263,13 +2267,15 @@ var SL = (function () {
       var cls = miss.required.length ? 'bad' : (miss.check.length ? 'warn' : '');
       if (flashIds[it.id]) cls += ' flash';
       var a = amountOf(it);
-      var v = function (k, full) {
+      var v = function (k, cls) {
         var raw = it[k];
         var empty = (k === 'amount') ? !a : !String(raw || '').trim();
         var txt = (k === 'amount') ? (a ? won(a) + '원' : '') : esc(raw || '');
-        return '<div class="' + (full ? 'full' : '') + '"><span class="k">' + SL.FIELD_LABEL(k) + '</span>' +
+        return '<div class="' + (cls || '') + '"><span class="k">' + SL.FIELD_LABEL(k) + '</span>' +
           '<span class="v ' + (empty ? 'empty' : '') + '">' + (empty ? '—' : txt) + '</span></div>';
       };
+      /* 비고는 선택 항목이라 비어 있으면 아예 줄을 차지하지 않게 한다. */
+      var memoRow = String(it.memo || '').trim() ? v('memo', 'full') : '';
       var storeChip = '';
       return '<div class="item ' + cls + '" data-id="' + it.id + '">' +
         '<div class="top">' +
@@ -2279,7 +2285,7 @@ var SL = (function () {
           itemBadge(it) +
           '<div class="amt">' + (a ? won(a) + '원' : '—') + '</div>' +
         '</div>' +
-        '<div class="kv">' + v('date') + v('phone') + v('bank') + v('holder') + v('account', true) + v('store') + v('memo', true) + '</div>' +
+        '<div class="kv">' + v('date') + v('phone') + v('bank') + v('holder') + v('store') + v('account', 'full') + memoRow + '</div>' +
         (miss.required.length || miss.check.length
           ? '<div class="chips"><span class="badge ' + (miss.required.length ? 'red' : 'orange') + '" style="align-self:center">빈칸: ' +
             esc(fieldNames(miss.required.concat(miss.check))) + '</span>' +
