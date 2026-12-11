@@ -37,7 +37,7 @@
       "purpose": "maskable"
     }
   ],
-  "start_url": "/-/",
-  "scope": "/-/",
-  "id": "/-/"
+  "start_url": "/remittace-app/",
+  "scope": "/remittace-app/",
+  "id": "/remittace-app/"
 }
