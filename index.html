@@ -336,8 +336,8 @@ pre.sample{background:#f6f8fc;border:1px solid var(--line);border-radius:11px;pa
       </div>
       <div class="chips" id="storeChips"></div>
     </div>
-    <div class="row gap8 wrapflex" id="listTools" style="margin-bottom:10px">
-      <button class="btn danger sm hidden" id="btnClearListAll">🗑️ 목록 전체 비우기</button>
+    <div class="row gap8 wrapflex" id="listTools" style="margin-bottom:10px;justify-content:flex-end">
+      <button class="btn danger sm" id="btnClearListAll">🗑️ 목록 전체 비우기</button>
     </div>
     <div class="row gap8" style="margin-bottom:10px">
       <input type="text" id="searchInput" class="grow" placeholder="이름·번호·매장 검색">
@@ -2207,7 +2207,7 @@ var SL = (function () {
   }
 
   function renderList() {
-    if ($('#btnClearListAll')) $('#btnClearListAll').classList.toggle('hidden', items().length === 0);
+    if ($('#listTools')) $('#listTools').classList.toggle('hidden', items().length === 0);
     if (items().length === 0 && $('#listTools') && $('#listTools').querySelector('.confirmbar')) {
       $('#listTools').removeChild($('#listTools').querySelector('.confirmbar'));
     }
