@@ -150,6 +150,10 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8
 .confirmbar{display:flex;gap:6px;align-items:center;background:var(--red-soft);border-radius:10px;padding:6px 9px;margin-top:6px}
 .confirmbar span{font-size:12px;font-weight:700;color:#a52c31;flex:1}
 .confirmbar .btn{padding:5px 10px;font-size:12px}
+/* 아주 좁은 화면(320px급)에서는 번호·계좌가 접히지 않게 2열로 */
+@media (max-width:340px){
+  .item .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .empty-state{text-align:center;padding:34px 16px;color:var(--sub)}
 .empty-state .em{font-size:40px;margin-bottom:8px}
 .empty-state p{font-size:14px;margin-bottom:14px;line-height:1.5}
